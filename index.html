@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web3 Ecosystem Growth & Community Ambassador</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #13131a;
+      --bg-card: #1a1a24;
+      --accent-primary: #6366f1;
+      --accent-secondary: #8b5cf6;
+      --text-primary: #ffffff;
+      --text-secondary: #a3a3b8;
+      --border-color: #2a2a38;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .gradient-border {
+      position: relative;
+      background: var(--bg-card);
+      border-radius: 1rem;
+      padding: 2px;
+    }
+    
+    .gradient-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 1rem;
+      padding: 2px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.3;
+    }
+    
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+      border-color: var(--accent-primary);
+      box-shadow: 0 8px 32px rgba(99, 102, 241, 0.15);
+      transform: translateY(-4px);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      padding: 0.875rem 2rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+    }
+    
+    .btn-primary:hover {
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      padding: 0.875rem 2rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 2px solid var(--accent-primary);
+      cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(99, 102, 241, 0.1);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.2);
+      transform: translateY(-2px);
+    }
+    
+    .metric-card {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 1rem;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .metric-card:hover {
+      border-color: var(--accent-primary);
+      box-shadow: 0 8px 32px rgba(99, 102, 241, 0.2);
+      transform: translateY(-4px);
+    }
+    
+    .geometric-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+      opacity: 0.03;
+    }
+    
+    .geometric-shape {
+      position: absolute;
+      border: 1px solid var(--accent-primary);
+    }
+    
+    .shape-1 {
+      width: 400px;
+      height: 400px;
+      top: -200px;
+      right: -200px;
+      border-radius: 50%;
+    }
+    
+    .shape-2 {
+      width: 300px;
+      height: 300px;
+      bottom: -150px;
+      left: -150px;
+      transform: rotate(45deg);
+    }
+    
+    .shape-3 {
+      width: 200px;
+      height: 200px;
+      top: 50%;
+      left: 10%;
+      border-radius: 50%;
+    }
+    
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      padding: 0.5rem 1rem;
+    }
+    
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+    
+    section {
+      position: relative;
+      padding: 5rem 1.5rem;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .portfolio-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+      cursor: pointer;
+    }
+    
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    
+    .portfolio-item:hover img {
+      transform: scale(1.05);
+    }
+    
+    .portfolio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent, rgba(10, 10, 15, 0.95));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .portfolio-item:hover .portfolio-overlay {
+      opacity: 1;
+    }
+    
+    input, textarea {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 0.875rem 1rem;
+      color: var(--text-primary);
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+    }
+    
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+    
+    textarea {
+      resize: vertical;
+      min-height: 150px;
+    }
+    
+    .skill-tag {
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: var(--text-primary);
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: inline-block;
+      margin: 0.25rem;
+      transition: all 0.3s ease;
+    }
+    
+    .skill-tag:hover {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+    
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 1rem;
+      padding: 2rem;
+      position: relative;
+    }
+    
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 4rem;
+      color: var(--accent-primary);
+      opacity: 0.2;
+      font-family: Georgia, serif;
+    }
+    
+    .social-link {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    .social-link:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      background: rgba(99, 102, 241, 0.1);
+      transform: translateY(-4px);
+    }
+    
+    @media (max-width: 768px) {
+      section {
+        padding: 3rem 1rem;
+      }
+      
+      .btn-primary, .btn-secondary {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.875rem;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      h2 {
+        font-size: 1.75rem;
+      }
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <div class="flex justify-between items-center py-4">
+        <div class="text-xl font-bold gradient-text">Web3 Ambassador</div>
+        <div class="hidden md:flex space-x-1">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#experience" class="nav-link">Experience</a>
+          <a href="#portfolio" class="nav-link">Portfolio</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#testimonials" class="nav-link">Testimonials</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <button id="mobileMenuBtn" class="md:hidden text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="fixed inset-0 bg-black bg-opacity-95 z-50 hidden">
+    <div class="flex flex-col items-center justify-center h-full space-y-8">
+      <button id="closeMenuBtn" class="absolute top-6 right-6 text-white">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+      <a href="#home" class="mobile-nav-link text-2xl text-white hover:text-indigo-400 transition">Home</a>
+      <a href="#about" class="mobile-nav-link text-2xl text-white hover:text-indigo-400 transition">About</a>
+      <a href="#experience" class="mobile-nav-link text-2xl text-white hover:text-indigo-400 transition">Experience</a>
+      <a href="#portfolio" class="mobile-nav-link text-2xl text-white hover:text-indigo-400 transition">Portfolio</a>
+      <a href="#skills" class="mobile-nav-link text-2xl text-white hover:text-indigo-400 transition">Skills</a>
+      <a href="#testimonials" class="mobile-nav-link text-2xl text-white hover:text-indigo-400 transition">Testimonials</a>
+      <a href="#contact" class="mobile-nav-link text-2xl text-white hover:text-indigo-400 transition">Contact</a>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="home" class="min-h-screen flex items-center relative overflow-hidden" style="padding-top: 80px;">
+    <div class="geometric-bg">
+      <div class="geometric-shape shape-1"></div>
+      <div class="geometric-shape shape-2"></div>
+      <div class="geometric-shape shape-3"></div>
+    </div>
+    
+    <div class="container relative z-10">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="fade-in">
+          <div class="inline-block mb-4 px-4 py-2 rounded-full border border-indigo-500/30 bg-indigo-500/10">
+            <span class="text-sm font-medium text-indigo-400">Available for Partnerships</span>
+          </div>
+          <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+            Web3 Ecosystem Growth & <span class="gradient-text">Community Ambassador</span>
+          </h1>
+          <p class="text-xl md:text-2xl text-gray-400 mb-8 leading-relaxed">
+            Driving ecosystem expansion through strategic content creation, vibrant community building, and high-impact event organization. Your growth partner in the decentralized future.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#portfolio" class="btn-primary">View Work</a>
+            <a href="#contact" class="btn-secondary">Contact Me</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics Section -->
+  <section class="py-16 bg-gradient-to-b from-transparent to-indigo-950/10">
+    <div class="container">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 fade-in">
+        <div class="metric-card">
+          <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">15M+</div>
+          <div class="text-gray-400 text-sm md:text-base">Total Impressions</div>
+        </div>
+        <div class="metric-card">
+          <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">25+</div>
+          <div class="text-gray-400 text-sm md:text-base">Communities Managed</div>
+        </div>
+        <div class="metric-card">
+          <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">50+</div>
+          <div class="text-gray-400 text-sm md:text-base">Events Hosted</div>
+        </div>
+        <div class="metric-card">
+          <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">40+</div>
+          <div class="text-gray-400 text-sm md:text-base">Partnerships Facilitated</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="relative">
+    <div class="container">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center fade-in">About Me</h2>
+        <div class="card p-8 md:p-12 fade-in">
+          <p class="text-lg text-gray-300 leading-relaxed mb-6">
+            My journey into Web3 began with a fascination for decentralized systems and evolved into a mission to bridge ecosystems, communities, and innovators. With deep expertise in DeFi protocols, tokenization frameworks, and on-chain ecosystem dynamics, I've dedicated myself to accelerating growth for emerging blockchain projects.
+          </p>
+          <p class="text-lg text-gray-300 leading-relaxed mb-6">
+            I specialize in crafting compelling narratives that resonate with both crypto-native audiences and curious newcomers. From designing community growth strategies to moderating engaged Discord servers, organizing university blockchain meetups, and representing projects at major conferences, I bring a holistic approach to ecosystem development.
+          </p>
+          <p class="text-lg text-gray-300 leading-relaxed">
+            My strength lies in translating complex technical concepts into accessible content, fostering authentic community engagement, and building strategic partnerships that drive measurable growth. I don't just promote projects—I become an integral part of their growth engine, aligning community sentiment with long-term ecosystem success.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="relative bg-gradient-to-b from-transparent via-indigo-950/5 to-transparent">
+    <div class="container">
+      <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center fade-in">Experience</h2>
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="card p-6 md:p-8 fade-in">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-bold mb-2">Lead Community Ambassador</h3>
+              <div class="text-indigo-400 font-medium">DeFi Protocol Alpha | 2023 - Present</div>
+            </div>
+            <div class="mt-2 md:mt-0 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/30 text-green-400 text-sm font-medium inline-block h-fit">
+              Active
+            </div>
+          </div>
+          <p class="text-gray-400 mb-4">
+            Spearheaded community growth from 5K to 45K members across Discord, Telegram, and Twitter. Developed content strategy that generated 8M+ impressions and 12% average engagement rate.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-sm">+800% Community Growth</span>
+            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-sm">8M+ Impressions</span>
+            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-sm">15 Strategic Partnerships</span>
+          </div>
+        </div>
+
+        <div class="card p-6 md:p-8 fade-in">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-bold mb-2">Regional Ambassador</h3>
+              <div class="text-indigo-400 font-medium">Layer-1 Blockchain Network | 2022 - 2023</div>
+            </div>
+          </div>
+          <p class="text-gray-400 mb-4">
+            Organized 20+ university workshops and meetups, onboarding 500+ developers and enthusiasts. Coordinated presence at 8 major blockchain conferences with measurable lead generation.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-sm">20+ Events</span>
+            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-sm">500+ Developers Onboarded</span>
+            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-sm">8 Conference Activations</span>
+          </div>
+        </div>
+
+        <div class="card p-6 md:p-8 fade-in">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
+            <div>
+              <h3 class="text-2xl font-bold mb-2">Content & Community Strategist</h3>
+              <div class="text-indigo-400 font-medium">NFT Marketplace Platform | 2021 - 2022</div>
+            </div>
+          </div>
+          <p class="text-gray-400 mb-4">
+            Created educational content series that achieved 5M+ views and 18% engagement rate. Managed community of 25K+ members with 95% satisfaction rating and active DAO participation.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-sm">5M+ Content Views</span>
+            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-sm">18% Engagement Rate</span>
+            <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 text-sm">Active DAO Governance</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="relative">
+    <div class="container">
+      <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center fade-in">Portfolio</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="portfolio-item card overflow-hidden fade-in">
+          <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=800&h=600&fit=crop" alt="Content Campaign">
+          <div class="portfolio-overlay">
+            <h3 class="text-xl font-bold mb-2">Viral Twitter Campaign</h3>
+            <p class="text-gray-300 text-sm mb-3">Thread series generating 3M+ impressions and 25K+ engagements across Web3 communities</p>
+            <div class="flex gap-2">
+              <span class="px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 text-xs">Content</span>
+              <span class="px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 text-xs">Social Media</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item card overflow-hidden fade-in">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=600&fit=crop" alt="Conference Event">
+          <div class="portfolio-overlay">
+            <h3 class="text-xl font-bold mb-2">ETHGlobal Conference Activation</h3>
+            <p class="text-gray-300 text-sm mb-3">Coordinated booth presence, panel participation, and side event with 200+ attendees</p>
+            <div class="flex gap-2">
+              <span class="px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 text-xs">Events</span>
+              <span class="px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 text-xs">Networking</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item card overflow-hidden fade-in">
+          <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=600&fit=crop" alt="Educational Content">
+          <div class="portfolio-overlay">
+            <h3 class="text-xl font-bold mb-2">DeFi Educational Video Series</h3>
+            <p class="text-gray-300 text-sm mb-3">12-part explainer series with 800K+ views, simplifying complex DeFi protocols</p>
+            <div class="flex gap-2">
+              <span class="px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 text-xs">Video</span>
+              <span class="px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 text-xs">Education</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item card overflow-hidden fade-in">
+          <img src="https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=800&h=600&fit=crop" alt="Community Growth">
+          <div class="portfolio-overlay">
+            <h3 class="text-xl font-bold mb-2">Community Growth Case Study</h3>
+            <p class="text-gray-300 text-sm mb-3">Scaled Discord from 2K to 35K members in 6 months with 85% active engagement</p>
+            <div class="flex gap-2">
+              <span class="px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 text-xs">Community</span>
+              <span class="px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 text-xs">Growth</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item card overflow-hidden fade-in">
+          <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=800&h=600&fit=crop" alt="University Outreach">
+          <div class="portfolio-overlay">
+            <h3 class="text-xl font-bold mb-2">University Blockchain Tour</h3>
+            <p class="text-gray-300 text-sm mb-3">15 campus workshops across 10 universities, onboarding 300+ student developers</p>
+            <div class="flex gap-2">
+              <span class="px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 text-xs">Education</span>
+              <span class="px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 text-xs">Outreach</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item card overflow-hidden fade-in">
+          <img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=800&h=600&fit=crop" alt="Partnership Campaign">
+          <div class="portfolio-overlay">
+            <h3 class="text-xl font-bold mb-2">Cross-Chain Partnership Campaign</h3>
+            <p class="text-gray-300 text-sm mb-3">Facilitated collaboration between 3 ecosystems, driving 50K+ cross-community engagement</p>
+            <div class="flex gap-2">
+              <span class="px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 text-xs">Partnerships</span>
+              <span class="px-2 py-1 rounded bg-indigo-500/20 text-indigo-300 text-xs">Strategy</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="relative bg-gradient-to-b from-transparent via-indigo-950/5 to-transparent">
+    <div class="container">
+      <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center fade-in">Skills & Expertise</h2>
+      <div class="max-w-4xl mx-auto">
+        <div class="card p-8 md:p-12 fade-in">
+          <div class="mb-8">
+            <h3 class="text-2xl font-bold mb-4 gradient-text">Community & Growth</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag">Community Growth Strategy</span>
+              <span class="skill-tag">Discord Management</span>
+              <span class="skill-tag">Telegram Moderation</span>
+              <span class="skill-tag">Twitter Engagement</span>
+              <span class="skill-tag">DAO Governance</span>
+              <span class="skill-tag">Ambassador Programs</span>
+            </div>
+          </div>
+
+          <div class="mb-8">
+            <h3 class="text-2xl font-bold mb-4 gradient-text">Content & Marketing</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag">Content Strategy</span>
+              <span class="skill-tag">Technical Writing</span>
+              <span class="skill-tag">Social Media Analytics</span>
+              <span class="skill-tag">Video Production</span>
+              <span class="skill-tag">Graphic Design</span>
+              <span class="skill-tag">Campaign Management</span>
+            </div>
+          </div>
+
+          <div class="mb-8">
+            <h3 class="text-2xl font-bold mb-4 gradient-text">Events & Partnerships</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag">Event Coordination</span>
+              <span class="skill-tag">Conference Representation</span>
+              <span class="skill-tag">University Outreach</span>
+              <span class="skill-tag">Partnership Development</span>
+              <span class="skill-tag">Speaker & Panel Moderation</span>
+              <span class="skill-tag">Sponsorship Coordination</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-bold mb-4 gradient-text">Technical Knowledge</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag">DeFi Protocols</span>
+              <span class="skill-tag">NFT Ecosystems</span>
+              <span class="skill-tag">Layer-1 & Layer-2</span>
+              <span class="skill-tag">Tokenization</span>
+              <span class="skill-tag">Smart Contracts</span>
+              <span class="skill-tag">On-Chain Analytics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="relative">
+    <div class="container">
+      <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center fade-in">Testimonials</h2>
+      <div class="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+        <div class="testimonial-card fade-in">
+          <p class="text-gray-300 mb-6 leading-relaxed">
+            "An exceptional ambassador who truly understands ecosystem growth. Their content strategy delivered 10x our expected engagement, and their community moderation set the gold standard for our protocol."
+          </p>
+          <div class="flex items-center">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold mr-4">
+              JD
+            </div>
+            <div>
+              <div class="font-bold">Jordan Davis</div>
+              <div class="text-sm text-gray-400">Co-Founder, DeFi Protocol Alpha</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-in">
+          <p class="text-gray-300 mb-6 leading-relaxed">
+            "Their event coordination and partnership outreach were instrumental in our mainnet launch success. Professional, strategic, and results-driven—exactly what we needed."
+          </p>
+          <div class="flex items-center">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white font-bold mr-4">
+              SC
+            </div>
+            <div>
+              <div class="font-bold">Sarah Chen</div>
+              <div class="text-sm text-gray-400">Head of Growth, Layer-1 Network</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-in">
+          <p class="text-gray-300 mb-6 leading-relaxed">
+            "We saw immediate community sentiment improvements and a 40% increase in active participation within the first month. Their understanding of Web3 culture is unmatched."
+          </p>
+          <div class="flex items-center">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center text-white font-bold mr-4">
+              MR
+            </div>
+            <div>
+              <div class="font-bold">Marcus Rodriguez</div>
+              <div class="text-sm text-gray-400">Community Lead, NFT Marketplace</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-in">
+          <p class="text-gray-300 mb-6 leading-relaxed">
+            "Their university outreach program brought us top-tier developer talent and long-term community advocates. A true ecosystem builder who thinks beyond short-term metrics."
+          </p>
+          <div class="flex items-center">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-white font-bold mr-4">
+              EK
+            </div>
+            <div>
+              <div class="font-bold">Emily Kim</div>
+              <div class="text-sm text-gray-400">VP of Partnerships, DAO Platform</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="relative bg-gradient-to-b from-transparent via-indigo-950/5 to-indigo-950/10">
+    <div class="container">
+      <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center fade-in">Let's Build Together</h2>
+      <div class="max-w-2xl mx-auto">
+        <div class="card p-8 md:p-12 fade-in">
+          <p class="text-gray-300 text-center mb-8">
+            Ready to accelerate your ecosystem growth? Let's discuss how we can build a strategic partnership.
+          </p>
+          
+          <form id="contactForm" class="space-y-6">
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Name</label>
+              <input type="text" id="name" name="name" required class="w-full">
+            </div>
+            
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+              <input type="email" id="email" name="email" required class="w-full">
+            </div>
+            
+            <div>
+              <label for="project" class="block text-sm font-medium text-gray-300 mb-2">Project / Organization</label>
+              <input type="text" id="project" name="project" required class="w-full">
+            </div>
+            
+            <div>
+              <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+              <textarea id="message" name="message" required rows="5" class="w-full"></textarea>
+            </div>
+            
+            <button type="submit" class="btn-primary w-full">Send Message</button>
+          </form>
+
+          <div class="mt-12 pt-8 border-t border-gray-800">
+            <p class="text-center text-gray-400 mb-6">Connect with me</p>
+            <div class="flex justify-center gap-4">
+              <a href="https://twitter.com" target="_blank" class="social-link" aria-label="Twitter">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+              <a href="https://t.me" target="_blank" class="social-link" aria-label="Telegram">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+              </a>
+              <a href="https://discord.com" target="_blank" class="social-link" aria-label="Discord">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                </svg>
+              </a>
+            </div>
+            
+            <div class="mt-8 pt-6 border-t border-gray-800">
+              <p class="text-sm text-gray-400 text-center mb-2">For Web3-native communication:</p>
+              <div class="flex justify-center items-center gap-2">
+                <code class="text-xs bg-gray-900 px-3 py-2 rounded text-indigo-400 break-all">0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb6</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 border-t border-gray-800">
+    <div class="container">
+      <p class="text-center text-gray-400 text-sm">
+        © 2024 Web3 Ambassador. Building the decentralized future, one partnership at a time.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('hidden');
+    });
+
+    closeMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+    });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 80;
+          const targetPosition = target.offsetTop - offset;
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Intersection Observer for fade-in animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Contact form submission
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const formData = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        project: document.getElementById('project').value,
+        message: document.getElementById('message').value
+      };
+      
+      // In production, this would send to a backend API
+      console.log('Form submitted:', formData);
+      
+      // Show success message
+      alert('Thank you for reaching out! I will get back to you within 24 hours.');
+      contactForm.reset();
+    });
+
+    // Active nav link highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (window.scrollY >= (sectionTop - 200)) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('text-white');
+        link.classList.add('text-gray-400');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('text-white');
+          link.classList.remove('text-gray-400');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
